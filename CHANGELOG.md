@@ -1,5 +1,10 @@
 # Changelog
 
+## 13.0.9
+
+- Chore: Update dependencies
+- Chore: Add datasource configuration schema ([#138](https://github.com/grafana/grafana-jaeger-datasource/pull/138))
+
 ## 13.0.8
 
 - Fix a connection freeze between Grafana and the plugin under heavy query load by updating google.golang.org/grpc to v1.85.0 ([grpc/grpc-go#9330](https://github.com/grpc/grpc-go/issues/9330))
