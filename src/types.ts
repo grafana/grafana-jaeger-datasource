@@ -20,7 +20,7 @@ export type Span = {
   // Times are in microseconds
   startTime: number;
   duration: number;
-  logs: TraceLog[];
+  logs?: TraceLog[];
   tags?: TraceKeyValuePair[];
   references?: TraceSpanReference[];
   warnings?: string[] | null;

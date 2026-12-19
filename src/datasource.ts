@@ -67,7 +67,8 @@ export class JaegerDatasource extends DataSourceWithBackend<JaegerQuery, JaegerJ
         }
         return of({ data });
       } catch (error) {
-        return of({ error: { message: 'The JSON file uploaded is not in a valid Jaeger format' }, data: [] });
+        const cause = error instanceof Error ? error.message : String(error);
+        return of({ error: { message: `The JSON file uploaded is not in a valid Jaeger format: ${cause}` }, data: [] });
       }
     }
 
