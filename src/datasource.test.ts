@@ -49,7 +49,9 @@ describe('upload, search and trace query types', () => {
     const response = await lastValueFrom(
       ds.query({ targets: [{ queryType: 'upload', refId: 'A' }] } as DataQueryRequest<JaegerQuery>)
     );
-    expect(response.error?.message).toBe('The JSON file uploaded is not in a valid Jaeger format');
+    expect(response.error?.message).toContain('The JSON file uploaded is not in a valid Jaeger format: ');
+    // The cause is part of the message, here the TypeError thrown for the missing spans.
+    expect(response.error?.message).toMatch(/format: .+/);
     expect(response.data.length).toBe(0);
   });
 

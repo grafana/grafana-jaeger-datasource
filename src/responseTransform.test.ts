@@ -14,4 +14,10 @@ describe('createTraceFrame', () => {
     const response = transformToJaeger(new MutableDataFrame(dataFrame));
     expect(response).toMatchObject({ data: [testResponse] });
   });
+
+  it('accepts a span without logs', () => {
+    const { logs, ...span } = testResponse.spans[0];
+    const dataFrame = createTraceFrame({ ...testResponse, spans: [span] });
+    expect(dataFrame.fields.find((f) => f.name === 'logs')?.values[0]).toEqual([]);
+  });
 });
