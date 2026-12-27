@@ -30,6 +30,7 @@ func NewDatasource(ctx context.Context, settings backend.DataSourceInstanceSetti
 	if err != nil {
 		return nil, backend.DownstreamError(fmt.Errorf("error reading settings: %w", err))
 	}
+	httpClientOptions.ForwardHTTPHeaders = true
 
 	httpClient, err := httpclient.NewProvider().New(httpClientOptions)
 	if err != nil {
