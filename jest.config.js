@@ -10,7 +10,7 @@ module.exports = {
     nodeModulesToTransform([...grafanaESModules, '@react-hookz/web', '@ver0/deep-equal', '@marcbachmann/cel-js']),
   ],
   transform: {
-    '^.+\\.(t|j)sx?$': [
+    '^.+\\.((t|j)sx?|mjs)$': [
       '@swc/jest',
       {
         sourceMaps: 'inline',
